@@ -14,7 +14,7 @@ on:
         type: string
         default: "1024"
       devices:
-        description: "all or comma-separated IDs: rpi-3,rpi-4,rpi-5,x86_64,nanopi-r2s,nanopi-r4s"
+        description: "all or comma-separated IDs: rpi-3,rpi-4,rpi-5,x86_64,nanopi-r2s,nanopi-r3s,nanopi-r4s"
         required: false
         type: string
         default: "all"
