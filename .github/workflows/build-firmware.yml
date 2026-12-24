@@ -14,7 +14,7 @@ on:
         type: string
         default: "1024"
       devices:
-        description: "all or comma-separated IDs: rpi-3,rpi-4,rpi-5,x86_64,nanopi-r2s,nanopi-r3s,nanopi-r4s"
+        description: "all or comma-separated IDs: x86_64,nanopi-r2s,nanopi-r3s,nanopi-r4s"
         required: false
         type: string
         default: "all"
@@ -171,16 +171,14 @@ jobs:
           ### 支持设备与镜像
           | 设备 | Target / Subtarget | 架构 | 说明 |
           | --- | --- | --- | --- |
-          | Raspberry Pi 3B/3B+ | \`bcm27xx/bcm2710\` | \`aarch64_cortex-a53\` | \`*-ext4-factory.img.gz\` / \`sysupgrade.img.gz\`（含 USB 网卡驱动） |
-          | Raspberry Pi 4B | \`bcm27xx/bcm2711\` | \`aarch64_cortex-a72\` | \`*-ext4-factory.img.gz\` / \`sysupgrade.img.gz\`（含 USB 网卡驱动） |
-          | Raspberry Pi 5 | \`bcm27xx/bcm2712\` | \`aarch64_cortex-a76\` | \`*-ext4-factory.img.gz\` / \`sysupgrade.img.gz\`（含 USB 网卡驱动） |
           | x86_64 | \`x86/64\` | \`x86_64\` | BIOS \`*-ext4-combined.img.gz\` 与 UEFI \`*-ext4-combined-efi.img.gz\` |
           | NanoPi R2S | \`rockchip/armv8\` | \`aarch64_generic\` | \`*-ext4-sysupgrade.img.gz\` |
+          | NanoPi R3S | \`rockchip/armv8\` | \`aarch64_generic\` | \`*-ext4-sysupgrade.img.gz\` |
           | NanoPi R4S | \`rockchip/armv8\` | \`aarch64_generic\` | \`*-ext4-sysupgrade.img.gz\` |
 
           ### 重要提示
           1. **首次启动自动全盘扩容（会连续快速重启 2 次）**：第 1 次启动自动扩展根分区至 100%（GPT 磁盘先 \`sgdisk -e\` 修复备份头，不改起始扇区），重启后第 2 次启动以只读方式执行 \`e2fsck\` + \`resize2fs\`，完成后自动重启进入正常系统。
-          2. **HomeProxy 与 PassWall 2 共存**：两者均已预装并默认关闭（\`enabled='0'\`）。**请勿同时开启两者的透明代理**，以免 nftables 与 DNS 规则冲突。
+          2. **HomeProxy 与 PassWall 共存**：两者均已预装并默认关闭（\`enabled='0'\`）。**请勿同时开启两者的透明代理**，以免 nftables 与 DNS 规则冲突。
           EOF
 
       - name: Publish GitHub Release
