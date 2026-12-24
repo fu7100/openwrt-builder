@@ -230,7 +230,7 @@ run_for_device() {
 	local ib_name="immortalwrt-imagebuilder-${VERSION}-${target}-${subtarget}.Linux-x86_64"
 	local ib_tarball="${ib_name}.tar.zst"
 	local ib_url="${IMMORTALWRT_BASE}/${VERSION}/targets/${target}/${subtarget}/${ib_tarball}"
-	local pw_feed_url="${PASSWALL_FEED_BASE}/packages-${SERIES}/${arch}/passwall2/packages.adb"
+	local pw_feed_url="${PASSWALL_FEED_BASE}/packages-${SERIES}/${arch}/passwall/packages.adb"
 
 	local ib_dir="${WORK_DIR}/${ib_name}"
 	local stage_files="${WORK_DIR}/files-${dev_id}"
@@ -264,7 +264,7 @@ run_for_device() {
 	mkdir -p "${ib_dir}/keys"
 	curl -fsSL --retry 3 --retry-delay 2 -o "${ib_dir}/keys/openwrt-passwall-build.pem" "${PASSWALL_KEY_URL}"
 
-	# IMPORTANT: Only append passwall2/packages.adb (UI & translations).
+	# IMPORTANT: Only append passwall/packages.adb (UI & translations).
 	# Do NOT add passwall_packages/packages.adb to avoid sing-box 1.14 vs HomeProxy 1.12 mismatch.
 	if ! grep -qxF "${pw_feed_url}" "${ib_dir}/repositories"; then
 		echo "${pw_feed_url}" >> "${ib_dir}/repositories"
@@ -276,7 +276,7 @@ run_for_device() {
 	cp -a "${FILES_SRC}/." "${stage_files}/"
 	mkdir -p "${stage_files}/etc/apk/keys" "${stage_files}/etc/apk/repositories.d"
 	cp -f "${ib_dir}/keys/openwrt-passwall-build.pem" "${stage_files}/etc/apk/keys/openwrt-passwall-build.pem"
-	printf '%s\n' "${pw_feed_url}" > "${stage_files}/etc/apk/repositories.d/passwall2.list"
+	printf '%s\n' "${pw_feed_url}" > "${stage_files}/etc/apk/repositories.d/passwall.list"
 	if [ -d "${stage_files}/etc/uci-defaults" ]; then
 		chmod 0755 "${stage_files}/etc/uci-defaults/"*
 	fi
