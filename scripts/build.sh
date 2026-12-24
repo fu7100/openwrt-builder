@@ -230,7 +230,7 @@ run_for_device() {
 	local ib_name="immortalwrt-imagebuilder-${VERSION}-${target}-${subtarget}.Linux-x86_64"
 	local ib_tarball="${ib_name}.tar.zst"
 	local ib_url="${IMMORTALWRT_BASE}/${VERSION}/targets/${target}/${subtarget}/${ib_tarball}"
-	local pw_feed_url="${PASSWALL_FEED_BASE}/packages-${SERIES}/${arch}/passwall/packages.adb"
+	local pw_feed_url="${PASSWALL_FEED_BASE}/packages-${SERIES}/${arch}/passwall_luci/packages.adb"
 
 	local ib_dir="${WORK_DIR}/${ib_name}"
 	local stage_files="${WORK_DIR}/files-${dev_id}"
