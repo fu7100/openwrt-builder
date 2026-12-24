@@ -57,6 +57,15 @@
     "extra_packages": []
   },
   {
+    "id": "nanopi-r3s",
+    "name": "FriendlyElec NanoPi R3S",
+    "target": "rockchip",
+    "subtarget": "armv8",
+    "arch": "aarch64_generic",
+    "profile": "friendlyarm_nanopi-r3s",
+    "extra_packages": []
+  },
+  {
     "id": "nanopi-r4s",
     "name": "FriendlyElec NanoPi R4S",
     "target": "rockchip",
