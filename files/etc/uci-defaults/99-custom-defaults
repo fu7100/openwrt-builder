@@ -29,10 +29,10 @@ if uci -q get dockerd.globals >/dev/null 2>&1; then
 fi
 
 # Explicitly disable both proxy apps on first boot to avoid dns/nftables conflicts
-if uci -q get homeproxy.config >/dev/null 2>&1; then
-	uci set homeproxy.config.enabled='0'
-	uci commit homeproxy
-fi
+#if uci -q get homeproxy.config >/dev/null 2>&1; then
+#	uci set homeproxy.config.enabled='0'
+#	uci commit homeproxy
+#fi
 
 if uci -q get passwall.@global[0] >/dev/null 2>&1; then
 	uci set passwall.@global[0].enabled='0'
