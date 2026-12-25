@@ -8,6 +8,7 @@
 | --- | --- | --- | --- | --- |
 | `x86_64` | x86_64 通用 | `x86/64` | `x86_64` | BIOS `*-ext4-combined.img.gz`、UEFI `*-ext4-combined-efi.img.gz` |
 | `nanopi-r2s` | FriendlyElec NanoPi R2S | `rockchip/armv8` | `aarch64_generic` | `*-ext4-sysupgrade.img.gz` |
+| `nanopi-r3s` | FriendlyElec NanoPi R3S | `rockchip/armv8` | `aarch64_generic` | `*-ext4-sysupgrade.img.gz` |
 | `nanopi-r4s` | FriendlyElec NanoPi R4S | `rockchip/armv8` | `aarch64_generic` | `*-ext4-sysupgrade.img.gz` |
 
 ## 预置功能
