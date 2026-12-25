@@ -309,13 +309,30 @@ run_for_device() {
 	local copied=0
 	shopt -s nullglob
 	local f
-	for f in "${bin_dir}"/*ext4*.img.gz; do
-		case "$(basename "${f}")" in
-			*-rootfs.img.gz) continue ;;
-		esac
-		cp -f "${f}" "${dev_out}/"
-		copied=$((copied + 1))
+
+	#### only ext4 img.gz ####
+	# for f in "${bin_dir}"/*ext4*.img.gz; do
+	# 	case "$(basename "${f}")" in
+	# 		*-rootfs.img.gz) continue ;;
+	# 	esac
+	# 	cp -f "${f}" "${dev_out}/"
+	# 	copied=$((copied + 1))
+	# done
+
+
+    # include squashfs + ext4 img
+	for fs in ext4 squashfs; do
+		for f in "${bin_dir}"/*"${fs}"*.img.gz; do
+			case "$(basename "${f}")" in
+				*-rootfs.img.gz) continue ;;
+			esac
+			cp -f "${f}" "${dev_out}/"
+			copied=$((copied + 1))
+		done
 	done
+
+
+	
 	for f in "${bin_dir}"/*.manifest; do
 		cp -f "${f}" "${dev_out}/immortalwrt-${VERSION}-${dev_id}.manifest"
 		break
