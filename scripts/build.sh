@@ -284,7 +284,7 @@ run_for_device() {
 	# Configure ImageBuilder for EXT4-only bootable images
 	local cfg="${ib_dir}/.config"
 	patch_config_flag "${cfg}" "CONFIG_TARGET_ROOTFS_EXT4FS" "y"
-	patch_config_flag "${cfg}" "CONFIG_TARGET_ROOTFS_SQUASHFS" "n"
+	patch_config_flag "${cfg}" "CONFIG_TARGET_ROOTFS_SQUASHFS" "y"
 	patch_config_flag "${cfg}" "CONFIG_ISO_IMAGES" "n"
 	patch_config_flag "${cfg}" "CONFIG_VDI_IMAGES" "n"
 	patch_config_flag "${cfg}" "CONFIG_VMDK_IMAGES" "n"
